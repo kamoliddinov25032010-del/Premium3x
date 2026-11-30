@@ -110,4 +110,4 @@ app.get("/api/admin/export", admin, (req, res) => {
 });
 app.get("/api/admin/winner-link/:username", admin, (req, res) => res.json({ url: "https://t.me/" + encodeURIComponent(req.params.username.replace(/^@/, "")) }));
 
-app.listen(PORT, () => console.log(`Giveaway server listening on ${PORT}`));
+app.listen(PORT, '0.0.0.0', () => console.log(`Giveaway server listening on ${PORT}`));
