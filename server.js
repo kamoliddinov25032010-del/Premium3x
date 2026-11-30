@@ -44,7 +44,7 @@ app.use(session({
   saveUninitialized: false,
   cookie: { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", maxAge: 4 * 60 * 60 * 1000 }
 }));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "Public")));
 app.use((req, res, next) => { res.set("X-Content-Type-Options", "nosniff"); res.set("X-Frame-Options", "DENY"); res.set("Referrer-Policy", "same-origin"); next(); });
 
 function admin(req, res, next) { if (req.session && req.session.isAdmin) return next(); return res.status(401).json({ error: "Admin login required" }); }
